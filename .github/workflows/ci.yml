@@ -23,16 +23,20 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     
-    - name: Install dependencies
+    - name: Install dependencies (workspace)
+      working-directory: myname-site
       run: npm ci
     
     - name: Run linting
+      working-directory: myname-site
       run: npm run lint
     
     - name: Run type checking
+      working-directory: myname-site
       run: npm run type-check
     
     - name: Run unit tests
+      working-directory: myname-site
       run: npm run test:ci
     
     - name: Upload coverage reports
@@ -55,24 +59,30 @@ jobs:
         node-version: 20.x
         cache: 'npm'
     
-    - name: Install dependencies
+    - name: Install dependencies (workspace)
+      working-directory: myname-site
       run: npm ci
     
     - name: Install Playwright browsers
+      working-directory: myname-site
       run: npx playwright install --with-deps
     
     - name: Build application
+      working-directory: myname-site
       run: npm run build
     
     - name: Start application
+      working-directory: myname-site
       run: npm start &
       env:
         CI: true
     
     - name: Wait for application to start
+      working-directory: myname-site
       run: npx wait-on http://localhost:3000
     
     - name: Run E2E tests
+      working-directory: myname-site
       run: npx playwright test
     
     - name: Upload Playwright report
@@ -96,18 +106,22 @@ jobs:
         node-version: 20.x
         cache: 'npm'
     
-    - name: Install dependencies
+    - name: Install dependencies (workspace)
+      working-directory: myname-site
       run: npm ci
     
     - name: Build application
+      working-directory: myname-site
       run: npm run build
     
     - name: Start application
+      working-directory: myname-site
       run: npm start &
       env:
         CI: true
     
     - name: Wait for application to start
+      working-directory: myname-site
       run: npx wait-on http://localhost:3000
     
     - name: Run Lighthouse CI
@@ -172,11 +186,12 @@ jobs:
       run: npm ci
     
     - name: Build application
+      working-directory: myname-site
       run: npm run build
     
     - name: Upload build artifacts
       uses: actions/upload-artifact@v3
       with:
         name: build-files
-        path: .next/
+        path: myname-site/.next/
         retention-days: 7

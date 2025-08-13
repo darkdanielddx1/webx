@@ -1,0 +1,79 @@
+---
+title: "Welcome to My Blog"
+date: "2025-01-15"
+description: "An introduction to my thoughts on technology, development, and innovation."
+tags: ["introduction", "technology", "development"]
+coverImage: "/images/blog/welcome.jpg"
+---
+
+# Welcome to My Blog
+
+Hello and welcome to my personal blog! This is where I'll be sharing my thoughts, experiences, and insights about technology, development, and innovation.
+
+## What to Expect
+
+I'll be writing about various topics including:
+
+- **Web Development Best Practices** - Modern frameworks, performance optimization, and best practices
+- **New Technologies** - Exploring cutting-edge tools and frameworks
+- **Personal Projects** - Behind-the-scenes of my development journey
+- **Industry Insights** - Trends, challenges, and opportunities in tech
+
+## My Journey
+
+I'm passionate about creating innovative solutions and pushing the boundaries of what's possible in technology. With a focus on clean code, user experience, and cutting-edge development practices, I'm constantly learning and growing.
+
+## Code Example
+
+Here's a simple React component that demonstrates modern patterns:
+
+```tsx
+import { useState, useEffect } from 'react'
+
+interface GreetingProps {
+  name: string
+  initialCount?: number
+}
+
+export function Greeting({ name, initialCount = 0 }: GreetingProps) {
+  const [count, setCount] = useState(initialCount)
+  
+  useEffect(() => {
+    document.title = `Hello, ${name}!`
+  }, [name])
+  
+  return (
+    <div className="greeting">
+      <h1>Hello, {name}!</h1>
+      <p>You've been greeted {count} times</p>
+      <button onClick={() => setCount(c => c + 1)}>
+        Greet again
+      </button>
+    </div>
+  )
+}
+```
+
+## Stay Connected
+
+I'd love to hear from you! Feel free to:
+
+- Leave comments on blog posts
+- Connect with me on social media
+- Share your own experiences and insights
+
+## What's Next
+
+I'm planning to cover topics like:
+
+- Building performant web applications
+- 3D graphics and WebGL
+- Modern CSS techniques
+- Testing strategies
+- Deployment and DevOps
+
+Stay tuned for more content coming soon!
+
+---
+
+*Thanks for reading! If you found this helpful, consider sharing it with others who might be interested.*
