@@ -34,7 +34,7 @@ const mockPost = {
 
 export default function BlogPost() {
   const params = useParams()
-  const slug = params.slug as string
+  const _slug = params.slug as string
 
   return (
     <main className="min-h-screen bg-gray-900">

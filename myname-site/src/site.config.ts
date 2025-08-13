@@ -1,4 +1,4 @@
-export default {
+const siteConfig = {
   name: "YOUR NAME",
   title: "Short Tagline",
   description: "Personal description...",
@@ -20,3 +20,5 @@ export default {
     muted: true
   }
 }
+
+export default siteConfig

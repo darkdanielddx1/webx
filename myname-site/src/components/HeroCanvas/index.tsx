@@ -32,8 +32,9 @@ export default function HeroCanvas({ onIntroComplete }: HeroCanvasProps) {
     }
 
     // Check for low-power device
-    const isLowPower = navigator.hardwareConcurrency < 4 || 
-                      (navigator as any).deviceMemory < 4
+    const cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : 4
+    const memory = typeof (navigator as unknown as { deviceMemory?: number }).deviceMemory === 'number' ? (navigator as unknown as { deviceMemory?: number }).deviceMemory! : 4
+    const isLowPower = cores < 4 || memory < 4
 
     if (isLowPower) {
       setIsWebGLSupported(false)

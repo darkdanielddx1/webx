@@ -21,7 +21,7 @@ export default function BioCard() {
             </p>
             
             <p className="text-gray-400 leading-relaxed">
-              I'm passionate about creating innovative solutions and pushing the boundaries of what's possible in technology. 
+              I&apos;m passionate about creating innovative solutions and pushing the boundaries of what&apos;s possible in technology.
               With a focus on clean code, user experience, and cutting-edge development practices.
             </p>
             

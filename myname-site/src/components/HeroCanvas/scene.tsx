@@ -4,10 +4,8 @@ import { useRef, useEffect, useMemo, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { 
   Icosahedron, 
-  Sphere, 
   Points, 
-  PointMaterial,
-  Html 
+  PointMaterial
 } from '@react-three/drei'
 import * as THREE from 'three'
 import { gsap } from 'gsap'
@@ -21,10 +19,10 @@ export default function Scene({ onIntroComplete, duration }: SceneProps) {
   const meshRef = useRef<THREE.Mesh>(null)
   const pointsRef = useRef<THREE.Points>(null)
   const groupRef = useRef<THREE.Group>(null)
-  const { camera, gl } = useThree()
+  const { camera } = useThree()
   
   const [introPhase, setIntroPhase] = useState(0)
-  const [isLoading, setIsLoading] = useState(true)
+  // Skip explicit loading state for simplicity
 
   // Generate particles for background
   const particles = useMemo(() => {
@@ -70,20 +68,8 @@ export default function Scene({ onIntroComplete, duration }: SceneProps) {
       ease: "power2.out"
     }, "-=0.5")
 
-    // Phase 2: Morph into eye/iris
-    tl.to(meshRef.current.geometry.parameters, {
-      radius: 0.8,
-      detail: 2,
-      duration: duration * 0.3,
-      ease: "power2.inOut",
-      onUpdate: () => {
-        if (meshRef.current) {
-          meshRef.current.geometry.dispose()
-          meshRef.current.geometry = new THREE.IcosahedronGeometry(0.8, 2)
-        }
-      }
-    })
-    .to(meshRef.current.scale, {
+    // Phase 2: Intensify and scale (lightweight 'morph' feel)
+    tl.to(meshRef.current.scale, {
       x: 2,
       y: 2,
       z: 2,
@@ -98,7 +84,7 @@ export default function Scene({ onIntroComplete, duration }: SceneProps) {
       ease: "power2.out"
     })
 
-    return () => tl.kill()
+    return () => { tl.kill(); }
   }, [duration, onIntroComplete])
 
   // Continuous rotation during intro
@@ -141,34 +127,12 @@ export default function Scene({ onIntroComplete, duration }: SceneProps) {
     })
   }, [camera.position, duration])
 
-  if (isLoading) {
-    return (
-      <Html center>
-        <div className="text-white text-2xl font-bold">
-          Loading...
-        </div>
-      </Html>
-    )
-  }
+  // No explicit loader to keep bundle lean
 
   return (
     <group ref={groupRef}>
       {/* Background particles */}
-      <Points ref={pointsRef}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={particles.positions.length / 3}
-            array={particles.positions}
-            itemSize={3}
-          />
-          <bufferAttribute
-            attach="attributes-color"
-            count={particles.colors.length / 3}
-            array={particles.colors}
-            itemSize={3}
-          />
-        </bufferGeometry>
+      <Points ref={pointsRef} positions={particles.positions} colors={particles.colors} stride={3}>
         <PointMaterial
           size={0.02}
           vertexColors

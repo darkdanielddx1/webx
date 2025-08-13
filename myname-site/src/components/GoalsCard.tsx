@@ -62,7 +62,7 @@ export default function GoalsCard() {
         <div className="text-center mt-16">
           <div className="inline-block p-8 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 rounded-2xl">
             <p className="text-xl text-gray-300 italic">
-              "The best way to predict the future is to invent it."
+              &quot;The best way to predict the future is to invent it.&quot;
             </p>
             <p className="text-cyan-400 mt-2">- Alan Kay</p>
           </div>

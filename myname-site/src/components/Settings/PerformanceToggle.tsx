@@ -5,15 +5,20 @@ import { useState, useEffect } from 'react'
 export default function PerformanceToggle() {
   const [isReducedMotion, setIsReducedMotion] = useState(false)
   const [isLowPower, setIsLowPower] = useState(false)
+  const [deviceCores, setDeviceCores] = useState<string | number>('Unknown')
+  const [deviceMemory, setDeviceMemory] = useState<string | number>('Unknown')
 
   useEffect(() => {
     // Check user preferences
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const isLowPowerDevice = navigator.hardwareConcurrency < 4 || 
-                            (navigator as any).deviceMemory < 4
+    const cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : 4
+    const memory = typeof (navigator as unknown as { deviceMemory?: number }).deviceMemory === 'number' ? (navigator as unknown as { deviceMemory?: number }).deviceMemory! : 4
+    const isLowPowerDevice = cores < 4 || memory < 4
     
     setIsReducedMotion(prefersReduced)
     setIsLowPower(isLowPowerDevice)
+    setDeviceCores(typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : 'Unknown')
+    setDeviceMemory(typeof (navigator as unknown as { deviceMemory?: number }).deviceMemory === 'number' ? (navigator as unknown as { deviceMemory?: number }).deviceMemory! : 'Unknown')
   }, [])
 
   const toggleReducedMotion = () => {
@@ -110,8 +115,8 @@ export default function PerformanceToggle() {
           {/* Device Info */}
           <div className="pt-4 border-t border-gray-700">
             <div className="text-xs text-gray-500 space-y-1">
-              <div>CPU Cores: {navigator.hardwareConcurrency || 'Unknown'}</div>
-              <div>Memory: {(navigator as any).deviceMemory || 'Unknown'} GB</div>
+              <div>CPU Cores: {deviceCores}</div>
+              <div>Memory: {deviceMemory} GB</div>
               <div>WebGL: {typeof WebGLRenderingContext !== 'undefined' ? 'Supported' : 'Not Supported'}</div>
             </div>
           </div>

@@ -9,7 +9,7 @@ import GoalsCard from '@/components/GoalsCard'
 import BlogList from '@/components/BlogList'
 import Footer from '@/components/Footer'
 import PerformanceToggle from '@/components/Settings/PerformanceToggle'
-import siteConfig from '@/site.config'
+// import siteConfig from '@/site.config'
 
 // Dynamically import heavy components
 const NavBar = dynamic(() => import('@/components/NavBar'), { ssr: false })
@@ -35,7 +35,7 @@ export default function Home() {
       
       {/* Hero Animation */}
       {!introComplete && (
-        <HeroCanvas onIntroComplete={setIntroComplete} />
+        <HeroCanvas onIntroComplete={() => setIntroComplete(true)} />
       )}
       
       {/* Content Overlay */}
